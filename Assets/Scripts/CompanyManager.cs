@@ -1,6 +1,4 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 public class CompanyManager : MonoBehaviour
@@ -15,7 +13,7 @@ public class CompanyManager : MonoBehaviour
 
     public static CompanyManager Instance;
 
-    [SerializeField] public Dictionary<int, CompanyInfo> companies = new Dictionary<int, CompanyInfo>();
+    [SerializeField] public CompanyInfo[] companies;
 
     [SerializeField] private GameObject companyPrefab;
     [SerializeField] private Vector2Int randomStartAmount = new Vector2Int(0, 0);
@@ -32,7 +30,7 @@ public class CompanyManager : MonoBehaviour
         if (!Instance) Instance = this;
         else Destroy(gameObject);
 
-        foreach (CompanyInfo ci in companies.Values.ToList())
+        foreach (CompanyInfo ci in companies)
         {
             Company company = Instantiate(companyPrefab, transform).GetComponent<Company>();
             ci.amount = UnityEngine.Random.Range(randomStartAmount.x, randomStartAmount.y + 1);
