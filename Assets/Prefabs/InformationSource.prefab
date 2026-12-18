@@ -284,6 +284,8 @@ GameObject:
   m_Component:
   - component: {fileID: 554856889053971773}
   - component: {fileID: 6160018318308000078}
+  - component: {fileID: 8652526812278115654}
+  - component: {fileID: 7419316659635183592}
   m_Layer: 5
   m_Name: InformationSource
   m_TagString: Untagged
@@ -328,6 +330,32 @@ MonoBehaviour:
   headlineText: {fileID: 2439984605782538862}
   articleText: {fileID: 5944493106737908786}
   data: {fileID: 0}
+  timePassed: 0
+  hasStockImpactHappened: 0
+--- !u!225 &8652526812278115654
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6067359462418083731}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &7419316659635183592
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6067359462418083731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b27e6efe88962441a54f0058cf7e6d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DragDrop
 --- !u!1 &7382412658900135085
 GameObject:
   m_ObjectHideFlags: 0
