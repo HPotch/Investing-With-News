@@ -2,6 +2,14 @@ using UnityEngine;
 
 public class DayManager : MonoBehaviour
 {
+    public static DayManager Instance;
+
+    private void Awake()
+    {
+        if (!Instance) Instance = this;
+        else Destroy(gameObject);
+    }
+
     [SerializeField] public float dayLength = 20.0f;
 
     public int currentDay;
@@ -26,9 +34,7 @@ public class DayManager : MonoBehaviour
         currentDayFloat = t / dayLength;
 
         if (currentDay !=  previousCurrentDay)
-        {
             dayListener.Invoke(currentDay);
-        }
 
         previousCurrentDay = currentDay;
     }

@@ -15,5 +15,8 @@ MonoBehaviour:
   headlineText: Water flows
   articleText: sbdfhuiyehgb fjnkuhiygvshd bnmfbhj
   TimeUntilImpact: 0
-  stockPriceChange: 0
-  companyIndex: 0
+  stockPriceChanges:
+  - key: 2
+    value: 100
+  - key: 1
+    value: -30

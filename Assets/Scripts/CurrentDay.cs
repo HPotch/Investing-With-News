@@ -10,11 +10,7 @@ public class CurrentDay : MonoBehaviour
     private void Start()
     {
         text = GetComponent<TextMeshProUGUI>();
-        dayManager.dayListener += UpdateDayText;
     }
 
-    public void UpdateDayText(int newDay)
-    {
-        text.text = $"Day {newDay}";
-    }
+    
 }
