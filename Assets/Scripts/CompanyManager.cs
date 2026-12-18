@@ -13,7 +13,7 @@ public class CompanyManager : MonoBehaviour
 
     public static CompanyManager Instance;
 
-    [SerializeField] public CompanyInfo[] companies;
+    [SerializeField] public CompanyInfo[] companyInfos;
 
     public delegate void OnCompanyInfoChanged();
     public OnCompanyInfoChanged onCompanyInfoChanged;
@@ -26,8 +26,8 @@ public class CompanyManager : MonoBehaviour
     public void ChangeWorth(float amount, int companyIndex)
     {
         // Set
-        companies[companyIndex].worth += amount;
-        companies[companyIndex].worth = CorrectWorth(companies[companyIndex].worth);
+        companyInfos[companyIndex].worth += amount;
+        companyInfos[companyIndex].worth = CorrectWorth(companyInfos[companyIndex].worth);
 
         onCompanyInfoChanged.Invoke();
     }
@@ -42,13 +42,22 @@ public class CompanyManager : MonoBehaviour
         return worth;
     }
 
+    public int TotalStockValue()
+    {
+        int result = 0;
+        foreach (CompanyInfo c in companyInfos) {
+            result += Mathf.RoundToInt(c.amount * c.worth);
+        }
+        return result;
+    }
+
     private void Awake()
     {
         if (!Instance) Instance = this;
         else Destroy(gameObject);
 
         int i = 0;
-        foreach (CompanyInfo ci in companies)
+        foreach (CompanyInfo ci in companyInfos)
         {
             Company company = Instantiate(companyPrefab, transform).GetComponent<Company>();
             ci.amount = UnityEngine.Random.Range(randomStartAmount.x, randomStartAmount.y + 1);

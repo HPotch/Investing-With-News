@@ -63,6 +63,6 @@ public class Company : MonoBehaviour
 
     private CompanyManager.CompanyInfo Info()
     {
-        return CompanyManager.Instance.companies[companyTag];
+        return CompanyManager.Instance.companyInfos[companyTag];
     }
 }

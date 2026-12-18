@@ -19,7 +19,7 @@ public class DayManager : MonoBehaviour
     private int previousCurrentDay;
 
     public delegate void OnDayListener(int day);
-    public OnDayListener dayListener;
+    public OnDayListener onDayListener;
 
     private void Start()
     {
@@ -34,7 +34,7 @@ public class DayManager : MonoBehaviour
         currentDayFloat = t / dayLength;
 
         if (currentDay !=  previousCurrentDay)
-            dayListener.Invoke(currentDay);
+            onDayListener.Invoke(currentDay);
 
         previousCurrentDay = currentDay;
     }

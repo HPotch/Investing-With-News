@@ -10,7 +10,7 @@ public class TopUI : MonoBehaviour
         GameManager.Instance.onMoneyChange += UpdateMoneyText;
         UpdateMoneyText(GameManager.Instance.money);
 
-        DayManager.Instance.dayListener += UpdateDayText;
+        DayManager.Instance.onDayListener += UpdateDayText;
         UpdateDayText(DayManager.Instance.currentDay);
     }
 
