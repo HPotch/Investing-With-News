@@ -15,14 +15,19 @@ public class CompanyManager : MonoBehaviour
 
     [SerializeField] public CompanyInfo[] companies;
 
+    public delegate void OnCompanyInfoChanged();
+    public OnCompanyInfoChanged onCompanyInfoChanged;
+
     [SerializeField] private GameObject companyPrefab;
     [SerializeField] private Vector2Int randomStartAmount = new Vector2Int(0, 0);
     [SerializeField] private Vector2 randomStartWorth = new Vector2(1f,1f);
 
-    public void ChangeWorth(float amount, int tag)
+    public void ChangeWorth(float amount, int companyIndex)
     {
-        companies[tag].worth += amount;
-        companies[tag].worth = Mathf.Max(companies[tag].worth, 0f);
+        companies[companyIndex].worth += amount;
+        companies[companyIndex].worth = Mathf.Max(companies[companyIndex].worth, 0f);
+
+        onCompanyInfoChanged.Invoke();
     }
 
     private void Awake()
@@ -38,7 +43,9 @@ public class CompanyManager : MonoBehaviour
 
             company.companyName = ci.name;
 
-            company.UpdateAmount();
+            onCompanyInfoChanged += company.UpdateAmount;
         }
+
+        onCompanyInfoChanged.Invoke();
     }
 }

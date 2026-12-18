@@ -7,12 +7,17 @@ public class Company : MonoBehaviour
     public string companyName = "some company";
 
     [Header("References")]
-    [SerializeField] private TextMeshProUGUI info;
+    [SerializeField] private TextMeshProUGUI nameReference;
+    [SerializeField] private TextMeshProUGUI value;
+    [SerializeField] private TextMeshProUGUI amount;
+
 
 
     public void UpdateAmount()
     {
-        info.text = $"{companyName} : {CompanyManager.Instance.companies[companyTag]?.amount}";
+        nameReference.text = $"{companyName}";
+        amount.text = $"Owned: {CompanyManager.Instance.companies[companyTag]?.amount}";
+        value.text = $"Price: {CompanyManager.Instance.companies[companyTag]?.worth}";
     }
 
     public void Buy(){
