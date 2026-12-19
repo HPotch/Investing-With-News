@@ -21,6 +21,7 @@ public class DayManager : MonoBehaviour
     public delegate void OnDayListener(int day);
     public OnDayListener onDayListener;
 
+    // DEBUG!
     private void Start()
     {
         t = dayLength - 2;

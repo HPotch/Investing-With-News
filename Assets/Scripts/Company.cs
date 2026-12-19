@@ -10,6 +10,7 @@ public class Company : MonoBehaviour
     [SerializeField] private TextMeshProUGUI nameReference, value, amount;
     [SerializeField] private RectTransform buySellParent;
     [SerializeField] private Util.Animation buttonAppearAnimation;
+    [SerializeField] private CameraShake.Shake interactShake;
 
     private float animationTimer = 0f;
     private bool mouseOver = false;
@@ -25,18 +26,21 @@ public class Company : MonoBehaviour
         if (GameManager.Instance.money < Info().worth)
         {
             print("not enough money!");
+            CameraShake.Instance.StartScreenShake(interactShake);
             return;
         }
 
         Info().amount++;
         GameManager.Instance.AddMoney(-Info().worth);
         UpdateAmount();
+
     }
 
     public void Sell(){
         if (Info().amount <= 0)
         {
             print("nothing to sell!");
+            CameraShake.Instance.StartScreenShake(interactShake);
             return;
         }
         

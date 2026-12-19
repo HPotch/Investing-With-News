@@ -395,6 +395,12 @@ MonoBehaviour:
       m_RotationOrder: 4
     time: 0.3
     multiplier: 0
+  interactShake:
+    offsetIntensity: {x: 0.01, y: 0.01, z: 0.01}
+    duration: 0.1
+    endSmoothing: 0.05
+    offsetMode: 0
+    durationMode: 0
 --- !u!222 &5529480517832413828
 CanvasRenderer:
   m_ObjectHideFlags: 0
