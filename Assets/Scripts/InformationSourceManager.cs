@@ -10,14 +10,20 @@ public class InformationSourceManager : MonoBehaviour
     [SerializeField] private DayManager dayManager;
     [SerializeField] private CompanyManager companyManager;
 
-    [Header("Debug")]
-    [SerializeField] private InformationSourceData data;
-
-    private List<InformationSource> infoSourceTimer = new();
+    [Header("Spawn")]
+    [SerializeField] private Dictionary<int, InformationSourceData> spawnList = new();
 
     private void Start()
     {
-        SpawnInformationSource(data);
+        DayManager.Instance.onDayListener += CheckForSpawn;
+    }
+
+    private void CheckForSpawn(int day)
+    {
+        foreach (int toSpanwn in spawnList.Keys)
+        {
+            if (toSpanwn == day) SpawnInformationSource(spawnList[toSpanwn]);
+        }
     }
 
     private void SpawnInformationSource(InformationSourceData data)
@@ -25,7 +31,6 @@ public class InformationSourceManager : MonoBehaviour
         GameObject infoSourcePrefab = informationSourcePrefab;
         InformationSource infoSource = infoSourcePrefab.GetComponent<InformationSource>();
         infoSource.data = data;
-        infoSourceTimer.Add(infoSource);
         Instantiate(informationSourcePrefab, transform);
     }
 }

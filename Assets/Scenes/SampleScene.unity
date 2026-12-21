@@ -185,8 +185,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -209,7 +209,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 4
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -768,7 +768,9 @@ MonoBehaviour:
   informationSourcePrefab: {fileID: 6067359462418083731, guid: 07a7ca6d6d3bfba4b8220553a6d41098, type: 3}
   dayManager: {fileID: 1179183762}
   companyManager: {fileID: 1949092121}
-  data: {fileID: 11400000, guid: 1a7213c0a5ed42e4394a3405dbd3281c, type: 2}
+  spawnList:
+  - key: 1
+    value: {fileID: 11400000, guid: 1a7213c0a5ed42e4394a3405dbd3281c, type: 2}
 --- !u!4 &591594860
 Transform:
   m_ObjectHideFlags: 0
@@ -1347,7 +1349,7 @@ MonoBehaviour:
     totalValue: 100
   targetUI: {fileID: 1040487104}
   incrementalIncrease: 1.5
-  dayIncrease: 0
+  dayIncrease: 3
 --- !u!1 &1128984156
 GameObject:
   m_ObjectHideFlags: 0
