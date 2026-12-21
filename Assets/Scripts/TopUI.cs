@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class TopUI : MonoBehaviour
 {
-    [SerializeField] private TextMeshProUGUI money, day;
+    [SerializeField] private TextMeshProUGUI money, day, totalValue;
 
     private void Start()
     {
@@ -12,6 +12,9 @@ public class TopUI : MonoBehaviour
 
         DayManager.Instance.onDayListener += UpdateDayText;
         UpdateDayText(DayManager.Instance.currentDay);
+
+        CompanyManager.Instance.onCompanyInfoChanged += UpdateTotalValueText;
+        UpdateTotalValueText();
     }
 
     private void UpdateMoneyText(float amount)
@@ -25,4 +28,12 @@ public class TopUI : MonoBehaviour
     {
         day.text = $"Day {newDay}";
     }
+
+    private void UpdateTotalValueText()
+    {
+        string value = CompanyManager.Instance.TotalStockValue().ToString();
+        totalValue.text = $"Total Value: {value}";
+    }
+
+
 }

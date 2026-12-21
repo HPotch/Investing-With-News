@@ -32,7 +32,7 @@ public class Company : MonoBehaviour
 
         Info().amount++;
         GameManager.Instance.AddMoney(-Info().worth);
-        UpdateAmount();
+        CompanyManager.Instance.onCompanyInfoChanged.Invoke();
 
     }
 
@@ -46,7 +46,7 @@ public class Company : MonoBehaviour
         
         Info().amount = Mathf.Max(Info().amount - 1, 0);
         GameManager.Instance.AddMoney(Info().worth);
-        UpdateAmount();
+        CompanyManager.Instance.onCompanyInfoChanged.Invoke();
     }
 
     public void MouseOver()

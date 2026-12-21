@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+using System;
 using UnityEngine;
 
 public class InformationSourceManager : MonoBehaviour
@@ -7,11 +7,17 @@ public class InformationSourceManager : MonoBehaviour
 
     [Header("References")]
     [SerializeField] private GameObject informationSourcePrefab;
-    [SerializeField] private DayManager dayManager;
-    [SerializeField] private CompanyManager companyManager;
 
     [Header("Spawn")]
-    [SerializeField] private Dictionary<int, InformationSourceData> spawnList = new();
+    [SerializeField] SpawnData[] spawnDates;
+    
+
+    [Serializable]
+    private class SpawnData
+    {
+        public int day;
+        public InformationSourceData data;
+    }
 
     private void Start()
     {
@@ -20,9 +26,11 @@ public class InformationSourceManager : MonoBehaviour
 
     private void CheckForSpawn(int day)
     {
-        foreach (int toSpanwn in spawnList.Keys)
+        int i = 0;
+        foreach (SpawnData spawnData in spawnDates)
         {
-            if (toSpanwn == day) SpawnInformationSource(spawnList[toSpanwn]);
+            if (spawnData.day == day) SpawnInformationSource(spawnDates[i].data);
+            i++;
         }
     }
 
